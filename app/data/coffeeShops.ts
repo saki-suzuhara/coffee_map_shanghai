@@ -188,3 +188,7 @@ export const shanghaiCoffeeShops: CoffeeShop[] = [
     },
   },
 ];
+
+// Placeholder for Baltimore / JHU Homewood campus dining map.
+// Populate with real entries as needed.
+export const baltimoreCoffeeShops: CoffeeShop[] = [];
