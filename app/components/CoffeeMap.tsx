@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker as LeafletMarker, Popup } from "react-leaflet";
 import L from "leaflet";
 import { CoffeeShop } from "@/app/data/coffeeShops";
 
@@ -50,19 +50,23 @@ export default function CoffeeMap({
       />
 
       {coffeeShops.map((shop) => (
-        <Marker
-          key={shop.id}
-          position={[shop.lat, shop.lng]}
-          icon={createMarkerIcon(selectedId === shop.id, theme)}
-          eventHandlers={{
-            click: () => onMarkerClick(shop.id),
-          }}
-        >
-          <Popup>
-            <div className="font-semibold text-sm">{shop.name}</div>
-            <div className="text-xs text-gray-600">{shop.neighborhood}</div>
-          </Popup>
-        </Marker>
+        <React.Fragment key={shop.id}>
+          <LeafletMarker
+            key={`custom-${shop.id}`}
+            position={[shop.lat, shop.lng]}
+            icon={createMarkerIcon(selectedId === shop.id, theme)}
+            eventHandlers={{
+              click: () => onMarkerClick(shop.id),
+            }}
+          >
+            <Popup>
+              <div className="font-semibold text-sm">{shop.name}</div>
+              <div className="text-xs text-gray-600">{shop.neighborhood}</div>
+            </Popup>
+          </LeafletMarker>
+
+          {/* Default Leaflet marker removed — only custom themed markers remain */}
+        </React.Fragment>
       ))}
     </MapContainer>
   );

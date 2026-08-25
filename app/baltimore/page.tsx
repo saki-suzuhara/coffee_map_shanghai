@@ -7,7 +7,7 @@ import { baltimoreCoffeeShops } from "@/app/data/coffeeShops";
 
 const CoffeeMap = dynamic(() => import("@/app/components/CoffeeMap"), {
   ssr: false,
-  loading: () => <div className="bg-slate-200 rounded-lg flex items-center justify-center">Loading map...</div>,
+  loading: () => <div className="bg-slate-200 rounded-lg flex items-center justify-center">正在加载地图…</div>,
 });
 
 export default function BaltimorePage() {
@@ -39,9 +39,9 @@ export default function BaltimorePage() {
       <header className="bg-blue-900 text-white px-4 md:px-8 py-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold">JHU Homewood Campus Dining Map</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">约翰霍普金斯大学 Homewood 校区 餐饮地图</h1>
             <p className="text-blue-100 text-sm md:text-base mt-1">
-              Dining spots around Johns Hopkins University Homewood
+              约翰霍普金斯大学 Homewood 校区周边的餐饮地点
             </p>
           </div>
         </div>

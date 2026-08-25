@@ -23,10 +23,10 @@ export default function CoffeeCard({ shop, isSelected, theme = "shanghai" }: Cof
   const dividerClasses = isBaltimore ? "border-blue-200" : "border-amber-200";
   const accentClasses = isBaltimore ? "bg-blue-100 text-blue-900" : "bg-amber-100 text-amber-900";
 
-  const sectionLabel = isBaltimore && shop.name === "Starbucks" ? "Recommended Coffee" : isBaltimore ? "Featured Bite" : "Recommended Coffee";
-  const primaryLabel = isBaltimore ? "Style" : "Roast Level";
-  const secondaryLabel = isBaltimore ? "Best For" : "Brew Method";
-  const detailLabel = isBaltimore ? "Flavor Notes" : "Tasting Notes";
+  const sectionLabel = isBaltimore && shop.name === "Starbucks" ? "推荐咖啡" : isBaltimore ? "特色小食" : "推荐咖啡";
+  const primaryLabel = isBaltimore ? "类型" : "烘焙程度";
+  const secondaryLabel = isBaltimore ? "适合场景" : "冲泡方式";
+  const detailLabel = isBaltimore ? "风味描述" : "风味笔记";
 
   return (
     <div
@@ -36,6 +36,7 @@ export default function CoffeeCard({ shop, isSelected, theme = "shanghai" }: Cof
     >
       <div className="mb-4">
         <h3 className={`text-2xl font-bold mb-1 ${titleClasses}`}>{shop.name}</h3>
+        <p className="text-sm text-gray-600">{shop.neighborhood}</p>
       </div>
 
       <div className={`border-t my-4 ${dividerClasses}`}></div>

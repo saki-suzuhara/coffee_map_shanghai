@@ -7,9 +7,9 @@ import CoffeeCard from "@/app/components/CoffeeCard";
 import { shanghaiCoffeeShops } from "@/app/data/coffeeShops";
 
 // Dynamically import map to avoid SSR issues
-const CoffeeMap = dynamic(() => import("@/app/components/CoffeeMap"), {
+  const CoffeeMap = dynamic(() => import("@/app/components/CoffeeMap"), {
   ssr: false,
-  loading: () => <div className="bg-gray-200 rounded-lg flex items-center justify-center">Loading map...</div>,
+  loading: () => <div className="bg-gray-200 rounded-lg flex items-center justify-center">正在加载地图…</div>,
 });
 
 export default function Home() {
@@ -43,9 +43,9 @@ export default function Home() {
       <header className="bg-amber-900 text-white px-4 md:px-8 py-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl md:text-4xl font-bold">Shanghai&apos;s Coffee Map</h1>
+            <h1 className="text-3xl md:text-4xl font-bold">上海咖啡地图</h1>
             <p className="text-amber-100 text-sm md:text-base mt-1">
-              Explore the best coffee shops across Shanghai
+              探索上海各地的优质咖啡店
             </p>
           </div>
         </div>
